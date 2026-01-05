@@ -1,0 +1,190 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "InsureMo Quotation API",
+    "description": "Quotation APIs for InsureMo",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "paths": {
+    "/quotation/create": {
+      "post": {
+        "summary": "Create quotation",
+        "operationId": "createQuotation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateQuotationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Quotation created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateQuotationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quotation/generate/{quotationid}": {
+      "post": {
+        "summary": "Generate quotation",
+        "operationId": "generateQuotation",
+        "parameters": [
+          {
+            "name": "quotationid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Quotation generated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateQuotationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quotation/{quotationid}": {
+      "get": {
+        "summary": "Get quotation details",
+        "operationId": "getQuotation",
+        "parameters": [
+          {
+            "name": "quotationid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Quotation details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuotationDetailsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateQuotationRequest": {
+        "type": "object",
+        "required": ["productCode", "customer", "risk"],
+        "properties": {
+          "productCode": {
+            "type": "string",
+            "example": "motor_insurance"
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Srilekha"
+              },
+              "mobile": {
+                "type": "string",
+                "example": "9876543210"
+              }
+            }
+          },
+          "risk": {
+            "type": "object",
+            "properties": {
+              "vehicleType": {
+                "type": "string",
+                "example": "car"
+              },
+              "vehicleValue": {
+                "type": "number",
+                "example": 700000
+              }
+            }
+          }
+        }
+      },
+      "CreateQuotationResponse": {
+        "type": "object",
+        "properties": {
+          "quotationId": {
+            "type": "string",
+            "example": "qt-101"
+          },
+          "status": {
+            "type": "string",
+            "example": "created"
+          }
+        }
+      },
+      "GenerateQuotationResponse": {
+        "type": "object",
+        "properties": {
+          "quotationId": {
+            "type": "string",
+            "example": "qt-101"
+          },
+          "premium": {
+            "type": "number",
+            "example": 12000
+          },
+          "currency": {
+            "type": "string",
+            "example": "inr"
+          },
+          "status": {
+            "type": "string",
+            "example": "generated"
+          }
+        }
+      },
+      "QuotationDetailsResponse": {
+        "type": "object",
+        "properties": {
+          "quotationId": {
+            "type": "string"
+          },
+          "productCode": {
+            "type": "string"
+          },
+          "premium": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
